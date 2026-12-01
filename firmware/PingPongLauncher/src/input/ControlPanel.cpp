@@ -57,11 +57,13 @@ PanelResult ControlPanel::update(uint32_t nowMs, LauncherState& state) {
     lastInputMs_ = nowMs;
     item_ = static_cast<PanelItem>((static_cast<uint8_t>(item_) + 1) % ITEM_COUNT);
     result.sound = PanelSound::Click;
+    Serial.printf("[Panel] Menu -> item %u\n", static_cast<unsigned>(item_));
     return result;
   }
   if (menuEvent == ButtonEvent::LongPress) {
     item_ = PanelItem::Home;
     result.sound = PanelSound::Click;
+    Serial.println("[Panel] Menu held -> home");
     return result;
   }
 
@@ -74,6 +76,7 @@ PanelResult ControlPanel::update(uint32_t nowMs, LauncherState& state) {
 
   if (item_ != PanelItem::Home && nowMs - lastInputMs_ >= AppConfig::PANEL_IDLE_MS) {
     item_ = PanelItem::Home;
+    Serial.println("[Panel] Idle -> home");
   }
   return result;
 }

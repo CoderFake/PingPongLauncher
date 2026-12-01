@@ -69,6 +69,7 @@ constexpr uint8_t BUZZER_PWM_BITS = 8;
 constexpr uint8_t LCD_ADDRESSES[] = {0x27, 0x3F};
 constexpr uint32_t LCD_I2C_HZ = 100000;
 constexpr uint32_t LCD_PROBE_INTERVAL_MS = 3000;
+constexpr uint32_t LCD_RESYNC_INTERVAL_MS = 5000;
 constexpr uint32_t LCD_PAGE_INTERVAL_MS = 3000;
 constexpr uint32_t FEEDBACK_INTERVAL_MS = 100;
 

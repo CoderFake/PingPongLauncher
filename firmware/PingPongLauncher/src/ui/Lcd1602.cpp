@@ -50,6 +50,10 @@ void Lcd1602::begin(uint32_t nowMs) {
 
 void Lcd1602::update(uint32_t nowMs) {
   if (present()) {
+    if (nowMs - lastResyncMs_ >= AppConfig::LCD_RESYNC_INTERVAL_MS && !resync(nowMs)) {
+      markLost();
+      return;
+    }
     for (uint8_t row = 0; row < 2; row++) {
       if (strcmp(shown_[row], wanted_[row]) != 0) {
         if (!writeLine(row, wanted_[row])) {
@@ -90,6 +94,20 @@ bool Lcd1602::probe() {
 
 bool Lcd1602::init() {
   delay(50);
+  if (!resync(millis())) return false;
+  if (!sendCommand(CMD_CLEAR)) return false;
+  delay(2);
+  return true;
+}
+
+/**
+ * Forces the HD44780 back into 4-bit, 2-line mode from any state and marks both
+ * lines for redraw. A 5V dip can reset the controller to 8-bit, 1-line mode while
+ * the PCF8574 keeps answering, which shows every nibble as 0xN F ("?", "/", "_");
+ * running this periodically recovers without a reboot.
+ */
+bool Lcd1602::resync(uint32_t nowMs) {
+  lastResyncMs_ = nowMs;
   if (!sendNibble(0x03, false)) return false;
   delay(5);
   if (!sendNibble(0x03, false)) return false;
@@ -98,8 +116,6 @@ bool Lcd1602::init() {
   if (!sendNibble(0x02, false)) return false;
   if (!sendCommand(CMD_FUNCTION_4BIT_2LINE)) return false;
   if (!sendCommand(CMD_DISPLAY_ON)) return false;
-  if (!sendCommand(CMD_CLEAR)) return false;
-  delay(2);
   if (!sendCommand(CMD_ENTRY_MODE)) return false;
   shown_[0][0] = '\0';
   shown_[1][0] = '\0';

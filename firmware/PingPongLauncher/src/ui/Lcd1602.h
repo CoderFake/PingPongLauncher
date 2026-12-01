@@ -34,6 +34,7 @@ class Lcd1602 {
  private:
   bool probe();
   bool init();
+  bool resync(uint32_t nowMs);
   bool writeLine(uint8_t row, const char* text);
   bool sendNibble(uint8_t nibble, bool data);
   bool sendCommand(uint8_t command);
@@ -41,6 +42,7 @@ class Lcd1602 {
 
   uint8_t address_ = 0;
   uint32_t lastProbeMs_ = 0;
+  uint32_t lastResyncMs_ = 0;
   char shown_[2][COLS + 1] = {};
   char wanted_[2][COLS + 1] = {};
 };
