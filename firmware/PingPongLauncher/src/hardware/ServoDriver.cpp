@@ -20,3 +20,8 @@ void ServoDriver::write(float degrees) {
   const uint32_t maxDuty = (1UL << AppConfig::SERVO_PWM_BITS) - 1;
   ledcWrite(pin_, static_cast<uint32_t>(pulseUs * maxDuty / periodUs));
 }
+
+void ServoDriver::release() {
+  ledcWrite(pin_, 0);
+  angle_ = -1.0f;
+}

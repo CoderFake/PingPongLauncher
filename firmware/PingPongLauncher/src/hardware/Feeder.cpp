@@ -20,7 +20,8 @@ constexpr uint32_t RETURN_MS = travelMs() + AppConfig::FEED_SETTLE_DOWN_MS;
 void Feeder::begin(uint8_t pin, uint8_t channel) {
   servo_.begin(pin, channel);
   servo_.write(AppConfig::FEED_DOWN_DEG);
-  phase_ = Phase::Idle;
+  phase_ = Phase::Returning;
+  phaseStartMs_ = millis();
 }
 
 void Feeder::setRate(uint8_t ballsPerMinute) {
@@ -55,6 +56,9 @@ bool Feeder::update(uint32_t nowMs) {
     case Phase::Returning:
       if (nowMs - phaseStartMs_ >= RETURN_MS) {
         phase_ = Phase::Idle;
+        if (AppConfig::FEED_RELEASE_AT_REST) {
+          servo_.release();
+        }
       }
       break;
   }

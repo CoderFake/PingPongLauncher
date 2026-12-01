@@ -22,6 +22,11 @@ class ServoDriver {
    */
   float angle() const { return angle_; }
 
+  /**
+   * Stops the pulses so the servo stops holding torque; the next write() resumes them.
+   */
+  void release();
+
  private:
   uint8_t pin_ = 0;
   float angle_ = -1.0f;

@@ -3,7 +3,7 @@
 #include <Arduino.h>
 
 #ifndef FIRMWARE_VERSION
-#define FIRMWARE_VERSION "1.2.8"
+#define FIRMWARE_VERSION "1.2.9"
 #endif
 
 /**
@@ -54,11 +54,12 @@ constexpr float TURRET_SWEEP_DEG_PER_SEC = 40.0f;
 constexpr float TURRET_MAX_DEG_PER_SEC = 120.0f;
 constexpr uint32_t TURRET_RANDOM_HOLD_MS = 2500;
 
-constexpr float FEED_DOWN_DEG = 0.0f;
+constexpr float FEED_DOWN_DEG = 15.0f;
 constexpr float FEED_UP_DEG = 180.0f;
 constexpr uint32_t SERVO_MS_PER_60DEG = 300;
 constexpr uint32_t FEED_HOLD_UP_MS = 120;
 constexpr uint32_t FEED_SETTLE_DOWN_MS = 250;
+constexpr bool FEED_RELEASE_AT_REST = true;
 constexpr uint8_t FEED_RATE_MIN = 10;
 constexpr uint8_t FEED_RATE_MAX = 35;
 
