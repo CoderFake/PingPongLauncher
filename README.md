@@ -74,7 +74,7 @@ Các thông số nằm trong `AppConfig.h`:
 
 | Hằng số | Mặc định | Ý nghĩa |
 |---|---|---|
-| `FEED_DOWN_DEG` / `FEED_UP_DEG` | 15° / 180° | Góc nghỉ (dừng trước khi tay đòn chạm motor) và góc đẩy. Ở góc nghỉ servo được nhả lực (`FEED_RELEASE_AT_REST`) để không gồng nóng |
+| `FEED_DOWN_DEG` / `FEED_UP_DEG` | 0° / 50° | Góc nghỉ và góc đẩy, đo bằng sketch `ServoCalibrate`. Ở góc nghỉ servo được nhả lực (`FEED_RELEASE_AT_REST`) để không gồng nóng |
 | `SERVO_MS_PER_60DEG` | 200 | Thời gian servo quay 60°. MG996R ở 5V khoảng 190–200ms, ở 6V khoảng 150ms |
 | `FEED_HOLD_UP_MS` | 120 | Thời gian giữ ở đỉnh sau khi đã quay xong |
 | `FEED_SETTLE_DOWN_MS` | 250 | Thời gian chờ quả kế tiếp lăn vào sau khi hạ |
