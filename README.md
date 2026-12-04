@@ -74,13 +74,24 @@ Các thông số nằm trong `AppConfig.h`:
 
 | Hằng số | Mặc định | Ý nghĩa |
 |---|---|---|
-| `FEED_DOWN_DEG` / `FEED_UP_DEG` | 0° / 50° | Góc nghỉ và góc đẩy, đo bằng sketch `ServoCalibrate`. Ở góc nghỉ servo được nhả lực (`FEED_RELEASE_AT_REST`) để không gồng nóng |
+| `FEED_DOWN_DEG` / `FEED_UP_DEG` | 60° / 0° | Góc nghỉ (piston lùi) và góc đẩy (piston xa nhất). Góc đẩy được phép nhỏ hơn góc nghỉ. Ở góc nghỉ servo được nhả lực (`FEED_RELEASE_AT_REST`) |
 | `SERVO_MS_PER_60DEG` | 200 | Thời gian servo quay 60°. MG996R ở 5V khoảng 190–200ms, ở 6V khoảng 150ms |
 | `FEED_HOLD_UP_MS` | 120 | Thời gian giữ ở đỉnh sau khi đã quay xong |
 | `FEED_SETTLE_DOWN_MS` | 250 | Thời gian chờ quả kế tiếp lăn vào sau khi hạ |
 | `FEED_RATE_MAX` | 35 | Số quả/phút tối đa, để servo luôn quay hết hành trình |
 
-Cơ cấu tay quay: tay servo 10cm, thanh nối 10cm. Servo đi từ góc nghỉ 0° tới góc đẩy 180° (hết hành trình); thời gian đi và về tính theo hành trình với `SERVO_MS_PER_60DEG = 300` (khoảng 0.9 giây mỗi chiều) để servo kịp tới đích khi có tải, nên tốc độ lên bóng thực tế tối đa khoảng 27 quả/phút. Lắp tay servo khi servo đang ở góc nghỉ 0°. Với hai thanh dài bằng nhau đặt thẳng hàng, khoảng cách trục servo đến chốt piston là 20 × cos(góc tay quay), thanh nối nghiêng đúng bằng góc tay quay. Vì vậy phải đặt servo sao cho piston và thân servo không nằm trên đường quét của nhau trong cả hành trình 170°.
+Cơ cấu tay quay đặt lệch: trục servo cao hơn đường đi của piston khoảng 10cm, tay quay 10cm, thanh nối 10cm. Góc tính từ lúc tay quay chĩa thẳng xuống. Khi chĩa thẳng xuống, thanh nối nằm ngang và piston ở xa nhất. Lắp tay servo sao cho góc lệnh 0° là chĩa thẳng xuống.
+
+| Góc tay quay | Piston lùi lại | Thanh nối nghiêng |
+|---|---|---|
+| 0° | 0 (đẩy xa nhất) | 0° |
+| 30° | 5.1cm | 8° |
+| 45° | 7.5cm | 17° |
+| 60° | 10.0cm | 30° |
+| 70° | 11.9cm | 41° |
+| 90° | 20cm | 90° (khóa chết, tránh) |
+
+Không cho góc nghỉ quá khoảng 65°: thanh nối dựng đứng dần, servo phải gồng rất mạnh, dễ bị đẩy ngược và nóng.
 
 Thời gian đi lên và đi xuống được tính từ góc hành trình và `SERVO_MS_PER_60DEG`, nên piston luôn quay hết góc trước khi đổi chiều. Muốn bắn nhanh hơn 35 quả/phút thì thu hẹp hành trình hoặc cấp 6V cho servo, sau đó tăng `FEED_RATE_MAX` (và sửa `feed.max` trong `web/src/config/limits.ts` cho khớp).
 

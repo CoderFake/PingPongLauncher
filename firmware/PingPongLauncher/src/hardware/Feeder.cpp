@@ -5,10 +5,13 @@
 namespace {
 
 /**
- * Time the servo needs to sweep from rest to the lift angle at its rated speed.
+ * Time the servo needs to sweep between the rest and push angles at its rated speed;
+ * the push angle may be above or below the rest angle depending on how the horn is mounted.
  */
 constexpr uint32_t travelMs() {
-  return static_cast<uint32_t>((AppConfig::FEED_UP_DEG - AppConfig::FEED_DOWN_DEG) *
+  return static_cast<uint32_t>((AppConfig::FEED_UP_DEG > AppConfig::FEED_DOWN_DEG
+                                    ? AppConfig::FEED_UP_DEG - AppConfig::FEED_DOWN_DEG
+                                    : AppConfig::FEED_DOWN_DEG - AppConfig::FEED_UP_DEG) *
                                AppConfig::SERVO_MS_PER_60DEG / 60.0f);
 }
 
