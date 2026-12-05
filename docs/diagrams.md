@@ -14,6 +14,7 @@ flowchart LR
   S1["MG996R nâng bóng<br/>tụ 1000µF"]
   S2["MG996R cổ nòng<br/>tụ 1000µF"]
   KEYS["4 nút nhấn<br/>POWER · MENU · − · +<br/>chân kia xuống GND"]
+  AG["Motor khuấy 5V<br/>qua module MOSFET"]
   BTN["Nút BOOT"]
   LED["LED onboard"]
   BZ["Còi 2 chân 5V<br/>qua S8050 + 1kΩ"]
@@ -36,6 +37,8 @@ flowchart LR
   ESP -->|"GPIO25 → dây cam"| S1
   ESP -->|"GPIO26 → dây cam"| S2
   KEYS -->|"GPIO32 POWER<br/>GPIO33 MENU<br/>GPIO13 −<br/>GPIO14 +"| ESP
+  ESP -->|"GPIO23 → PWM"| AG
+  PSU -->|"5V → VIN+"| AG
   BTN -->|"GPIO0"| ESP
   ESP -->|"GPIO2"| LED
   ESP -->|"GPIO27 → 1kΩ → B S8050<br/>C → còi −, còi + → 5V"| BZ

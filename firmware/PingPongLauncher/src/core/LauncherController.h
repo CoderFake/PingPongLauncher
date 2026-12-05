@@ -2,6 +2,7 @@
 
 #include <Arduino.h>
 
+#include "../hardware/Agitator.h"
 #include "../hardware/Feeder.h"
 #include "../hardware/Flywheel.h"
 #include "../hardware/PwmSense.h"
@@ -51,6 +52,7 @@ class LauncherController {
   Flywheel bottom_;
   Turret turret_;
   Feeder feeder_;
+  Agitator agitator_;
   PwmSense topSense_;
   PwmSense bottomSense_;
   LauncherTelemetry telemetry_;

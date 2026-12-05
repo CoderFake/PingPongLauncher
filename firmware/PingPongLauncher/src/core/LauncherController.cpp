@@ -6,6 +6,9 @@ void LauncherController::begin() {
   top_.begin(AppConfig::PIN_FLYWHEEL_TOP, AppConfig::CH_FLYWHEEL_TOP);
   bottom_.begin(AppConfig::PIN_FLYWHEEL_BOTTOM, AppConfig::CH_FLYWHEEL_BOTTOM);
   feeder_.begin(AppConfig::PIN_SERVO_FEED, AppConfig::CH_SERVO_FEED);
+  if (AppConfig::AGITATOR_ENABLED) {
+    agitator_.begin(AppConfig::PIN_AGITATOR, AppConfig::CH_AGITATOR);
+  }
   turret_.begin(AppConfig::PIN_SERVO_TURRET, AppConfig::CH_SERVO_TURRET);
   if (AppConfig::FLYWHEEL_SENSE_ENABLED) {
     topSense_.begin(AppConfig::PIN_FLYWHEEL_TOP_SENSE);
@@ -39,6 +42,9 @@ void LauncherController::stopNow() {
   top_.stopNow();
   bottom_.stopNow();
   feeder_.setEnabled(false);
+  if (AppConfig::AGITATOR_ENABLED) {
+    agitator_.setRunning(false);
+  }
   turret_.setActive(false);
 }
 
@@ -72,6 +78,9 @@ bool LauncherController::update(uint32_t nowMs) {
 
   bool ready = power_ && wheelsReady;
   feeder_.setEnabled(ready);
+  if (AppConfig::AGITATOR_ENABLED) {
+    agitator_.setRunning(ready);
+  }
 
   bool changed = false;
   if (fault != telemetry_.wheelFault) {

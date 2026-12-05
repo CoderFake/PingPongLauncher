@@ -3,7 +3,7 @@
 #include <Arduino.h>
 
 #ifndef FIRMWARE_VERSION
-#define FIRMWARE_VERSION "1.2.11"
+#define FIRMWARE_VERSION "1.2.12"
 #endif
 
 /**
@@ -27,11 +27,13 @@ constexpr uint8_t PIN_BTN_POWER = 32;
 constexpr uint8_t PIN_BTN_MENU = 33;
 constexpr uint8_t PIN_BTN_MINUS = 13;
 constexpr uint8_t PIN_BTN_PLUS = 14;
+constexpr uint8_t PIN_AGITATOR = 23;
 
 constexpr uint8_t CH_FLYWHEEL_TOP = 0;
 constexpr uint8_t CH_FLYWHEEL_BOTTOM = 1;
 constexpr uint8_t CH_SERVO_FEED = 2;
 constexpr uint8_t CH_SERVO_TURRET = 3;
+constexpr uint8_t CH_AGITATOR = 4;
 constexpr uint8_t CH_BUZZER = 8;
 
 constexpr uint32_t FLYWHEEL_PWM_FREQ = 1000;
@@ -60,6 +62,11 @@ constexpr uint32_t SERVO_MS_PER_60DEG = 300;
 constexpr uint32_t FEED_HOLD_UP_MS = 120;
 constexpr uint32_t FEED_SETTLE_DOWN_MS = 250;
 constexpr bool FEED_RELEASE_AT_REST = true;
+
+constexpr bool AGITATOR_ENABLED = true;
+constexpr uint32_t AGITATOR_PWM_FREQ = 20000;
+constexpr uint8_t AGITATOR_PWM_BITS = 8;
+constexpr uint8_t AGITATOR_DUTY_PERCENT = 70;
 constexpr uint8_t FEED_RATE_MIN = 10;
 constexpr uint8_t FEED_RATE_MAX = 35;
 
